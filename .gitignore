@@ -1,0 +1,6 @@
+ftcsim/
+build/
+data/
+.gradle/
+.kotlin/
+.DS_Store

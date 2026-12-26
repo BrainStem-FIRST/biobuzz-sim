@@ -1,0 +1,275 @@
+{
+  "name": "BrainSTEM 8393",
+  "field": "BIOBUZZ",
+  "lengthIn": 18,
+  "widthIn": 18,
+  "massKg": 13,
+  "batteryVolts": 12.8,
+  "batteryResistanceOhms": 0.06,
+  "assumeTeamDirectionsCorrect": true,
+  "emulateVelocityOverflow": true,
+  "autoCreateDevices": true,
+  "snapToCodePose": false,
+  "codeCoordinateFrame": "ftc",
+  "startPose": {
+    "x": -63.5,
+    "y": 63.5,
+    "headingDeg": 0
+  },
+  "hardwareLatency": {
+    "enabled": true,
+    "bulkReadMs": 2.0,
+    "writeMs": 2.5,
+    "readMs": 2.0,
+    "i2cMs": 2.5
+  },
+  "drivetrain": {
+    "type": "mecanum",
+    "wheelDiameterIn": 4.094,
+    "trackWidthIn": 14,
+    "wheelBaseIn": 12,
+    "gearRatio": 1.0,
+    "motorType": "goBILDA_435",
+    "tractionCoefficient": 0.8,
+    "forwardDecelInPerSec2": 34.6,
+    "lateralDecelInPerSec2": 65.0,
+    "angularDecelDegPerSec2": 500,
+    "viscousFraction": 0.35,
+    "leftFront": "FL",
+    "rightFront": "FR",
+    "leftRear": "BL",
+    "rightRear": "BR"
+  },
+  "hubs": [
+    {
+      "name": "Control Hub",
+      "address": 173,
+      "parent": true
+    },
+    {
+      "name": "Expansion Hub 2",
+      "address": 2,
+      "parent": false
+    },
+    {
+      "name": "Expansion Hub 3",
+      "address": 3,
+      "parent": false
+    }
+  ],
+  "devices": [
+    {
+      "name": "FL",
+      "type": "DcMotorEx",
+      "hub": "Control Hub",
+      "port": 0,
+      "params": {
+        "motorType": "goBILDA_435"
+      }
+    },
+    {
+      "name": "FR",
+      "type": "DcMotorEx",
+      "hub": "Control Hub",
+      "port": 1,
+      "params": {
+        "motorType": "goBILDA_435"
+      }
+    },
+    {
+      "name": "BL",
+      "type": "DcMotorEx",
+      "hub": "Control Hub",
+      "port": 2,
+      "params": {
+        "motorType": "goBILDA_435"
+      }
+    },
+    {
+      "name": "BR",
+      "type": "DcMotorEx",
+      "hub": "Control Hub",
+      "port": 3,
+      "params": {
+        "motorType": "goBILDA_435"
+      }
+    },
+    {
+      "name": "top shooter",
+      "type": "DcMotorEx",
+      "hub": "Expansion Hub 2",
+      "port": 0,
+      "params": {
+        "motorType": "custom",
+        "maxRpm": 5470,
+        "ticksPerRev": 28,
+        "stallTorqueNm": 0.144,
+        "stallCurrentA": 9.2,
+        "inertia": 0.0003,
+        "coulombFriction": 0.011,
+        "viscousFriction": 0
+      }
+    },
+    {
+      "name": "bottom shooter",
+      "type": "DcMotorEx",
+      "hub": "Expansion Hub 2",
+      "port": 1,
+      "params": {
+        "motorType": "custom",
+        "maxRpm": 5470,
+        "ticksPerRev": 28,
+        "stallTorqueNm": 0.144,
+        "stallCurrentA": 9.2,
+        "inertia": 0.0003,
+        "coulombFriction": 0.011,
+        "viscousFriction": 0
+      }
+    },
+    {
+      "name": "intake",
+      "type": "DcMotorEx",
+      "hub": "Expansion Hub 2",
+      "port": 2,
+      "params": {
+        "motorType": "goBILDA_1150"
+      }
+    },
+    {
+      "name": "transfer",
+      "type": "DcMotorEx",
+      "hub": "Expansion Hub 2",
+      "port": 3,
+      "params": {
+        "motorType": "goBILDA_1150"
+      }
+    },
+    {
+      "name": "turret",
+      "type": "DcMotorEx",
+      "hub": "Expansion Hub 3",
+      "port": 0,
+      "params": {
+        "motorType": "custom",
+        "maxRpm": 1000,
+        "ticksPerRev": 8192,
+        "stallTorqueNm": 1,
+        "stallCurrentA": 1
+      }
+    },
+    {
+      "name": "turretServo",
+      "type": "Servo",
+      "hub": "Control Hub",
+      "port": 0
+    },
+    {
+      "name": "leftHood",
+      "type": "Servo",
+      "hub": "Control Hub",
+      "port": 1,
+      "params": {
+        "initialPosition": 0.585
+      }
+    },
+    {
+      "name": "rightHood",
+      "type": "Servo",
+      "hub": "Control Hub",
+      "port": 2,
+      "params": {
+        "initialPosition": 0.415
+      }
+    },
+    {
+      "name": "gate servo",
+      "type": "Servo",
+      "hub": "Control Hub",
+      "port": 3,
+      "params": {
+        "initialPosition": 0.83
+      }
+    },
+    {
+      "name": "rightFlowerRamp",
+      "type": "Servo",
+      "hub": "Control Hub",
+      "port": 4,
+      "params": {
+        "initialPosition": 0.2
+      }
+    },
+    {
+      "name": "left collector pivot",
+      "type": "Servo",
+      "hub": "Control Hub",
+      "port": 5
+    },
+    {
+      "name": "right collector pivot",
+      "type": "Servo",
+      "hub": "Expansion Hub 2",
+      "port": 0
+    },
+    {
+      "name": "intakeEntranceSensor",
+      "type": "AnalogInput",
+      "hub": "Control Hub",
+      "port": 0
+    },
+    {
+      "name": "intakeExitSensor",
+      "type": "AnalogInput",
+      "hub": "Control Hub",
+      "port": 1
+    },
+    {
+      "name": "imu",
+      "type": "IMU",
+      "hub": "Control Hub"
+    },
+    {
+      "name": "pinpoint",
+      "type": "GoBildaPinpointDriver",
+      "hub": "Control Hub",
+      "params": {
+        "podType": "4bar",
+        "ticksPerRev": 2000,
+        "wheelDiameterMm": 32,
+        "xPod": {
+          "x": 0,
+          "y": -7.523
+        },
+        "yPod": {
+          "x": -0.533,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "webcam 1",
+      "type": "WebcamName",
+      "params": {
+        "mount": {
+          "x": 6,
+          "y": 0,
+          "z": 10,
+          "yawDeg": 0,
+          "pitchDeg": 20
+        }
+      }
+    },
+    {
+      "name": "led1",
+      "type": "Servo",
+      "hub": "Expansion Hub 2",
+      "port": 1
+    },
+    {
+      "name": "led2",
+      "type": "Servo",
+      "hub": "Expansion Hub 2",
+      "port": 2
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+def robot = file(repo), dashboardJava = file("$dashboard/robot/java")
+if (!new File(robot, 'TeamCode').exists()) throw new GradleException("The robot code was not found at $robot. Clone it there, or pass -Prepo=<folder>.")
+if (!dashboardJava.exists()) throw new GradleException("The dashboard was not found at ${file(dashboard)}. Clone it there, or pass -Pdashboard=<folder>.")
+
+apply from: 'ftcsim/build.gradle.kts'
+
+def replaced = ['FtcDashboard', 'canvas/Canvas', 'config/ValueProvider', 'telemetry/TelemetryPacket'].collect { "com/acmerobotics/dashboard/${it}.java".toString() }
+def shared = ['DashboardServer.java', 'DashboardPage.java']
+
+project(':android-compat') { android ->
+    afterEvaluate {
+        def context = tasks.register('context', Copy) {
+            from new File(android.projectDir, 'src/main/java/android/content/Context.java')
+            into android.layout.buildDirectory.dir('context/android/content')
+            filter { it.replace('public Resources getResources()', 'public android.content.res.AssetManager getAssets() { return new android.content.res.AssetManager(); }\n    public Resources getResources()') }
+        }
+        sourceSets.main.java {
+            srcDir rootProject.file('android')
+            srcDir android.layout.buildDirectory.dir('context')
+            exclude { it.path == 'android/content/Context.java' && it.file.path.contains('src') }
+        }
+        tasks.named('compileJava') { dependsOn context }
+    }
+}
+
+project(':sim') { app ->
+    afterEvaluate {
+        repositories { maven { url = 'https://maven.brott.dev/' } }
+        dependencies {
+            implementation 'com.acmerobotics.dashboard:core:0.4.16'
+            compileOnly('com.acmerobotics.roadrunner:core:1.0.1') { transitive = false }
+            implementation 'net.sf.kxml:kxml2:2.3.0'
+            implementation('org.nanohttpd:nanohttpd-websocket:2.3.1') { transitive = false }
+        }
+        sourceSets.main.java {
+            srcDir rootProject.file('src')
+            srcDir dashboardJava
+            exclude {
+                def path = it.file.path
+                !it.directory && (path.startsWith(dashboardJava.path) ? !shared.contains(it.name) : path.startsWith(app.projectDir.path) && replaced.contains(it.path))
+            }
+        }
+        application.mainClass = 'biobuzz.sim.Main'
+        tasks.named('run') {
+            systemProperty 'sim.assets', [new File(robot, 'TeamCode/src/main/java/org/firstinspires/ftc/teamcode'), new File(robot, 'TeamCode/src/main/assets'), new File(dashboardJava, '../assets')].collect { it.canonicalPath }.join(File.pathSeparator)
+            systemProperty 'dashboard.java', dashboardJava.path
+            ['sim.port', 'sim.drivePort', 'sim.open', 'sim.data'].each { if (rootProject.hasProperty(it)) systemProperty it, rootProject.property(it) }
+        }
+    }
+}
+
+tasks.register('run') { dependsOn ':sim:run' }

@@ -1,0 +1,28 @@
+{
+  "intakeWidthIn": 12,
+  "rollerInPerSec": 15,
+  "gateOpenBelow": 0.765,
+  "flowerRampDownAbove": 0.6,
+  "sensorBallVolts": 0.10,
+  "sensorEmptyVolts": 0.30,
+
+  "turretDegPerSec": 400,
+  "turretFriction": 0.05,
+  "turretStopsDeg": [-95, 225],
+  "turretServoSign": -1,
+  "turretEncoderSign": 1,
+  "turretEncoderRatio": 2.75,
+  "turretServoAtZero": 0.46,
+  "turretDegPerServoUnit": 666.7,
+
+  "launchHeightIn": 14,
+  "launchSpeedPerTick": 0.151,
+  "launchAngleDeg": { "0.415": 73.2, "0.6": 50 },
+  "launchSpreadPercent": 1,
+  "flywheelKeepsPerShot": 0.94,
+
+  "limelight": { "ballPipeline": 5, "forwardIn": 6.15, "leftIn": -3.0, "heightIn": 5.75, "pitchDeg": 35, "halfFovDeg": [27, 21] },
+
+  "pollenToTip": 8,
+  "nectarWeight": 1.65
+}

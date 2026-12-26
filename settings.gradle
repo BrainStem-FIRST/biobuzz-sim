@@ -1,0 +1,22 @@
+plugins { id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0' }
+
+rootProject.name = 'biobuzz-sim'
+
+def commit = 'ecc1643a960cd9a004af3dcb8a59ee819773082d'
+def ftcsim = new File(settingsDir, 'ftcsim')
+def git = { File dir, String... args ->
+    def run = new ProcessBuilder(['git', *args]).directory(dir).redirectErrorStream(true).start()
+    def output = run.inputStream.text
+    if (run.waitFor() != 0) throw new GradleException("Could not download FTCSim: $output")
+    output.trim()
+}
+if (!new File(ftcsim, '.git').exists()) git(settingsDir, 'clone', '--quiet', 'https://github.com/WheatleyFromPortal2/FTCSim.git', 'ftcsim')
+if (git(ftcsim, 'rev-parse', 'HEAD') != commit) {
+    git(ftcsim, 'fetch', '--quiet', 'origin')
+    git(ftcsim, 'checkout', '--quiet', commit)
+}
+
+['android-compat', 'ftc-sdk', 'sim'].each {
+    include it
+    project(":$it").projectDir = new File(ftcsim, it)
+}
