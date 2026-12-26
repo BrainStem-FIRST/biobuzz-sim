@@ -18,7 +18,7 @@ Press Start sim in the dashboard, or in this folder:
 
     ./gradlew run
 
-The drive page is http://localhost:8394 (keyboard or gamepad). In the dashboard, use robot address `127.0.0.1`.
+The drive page is http://localhost:8394 (keyboard or gamepad). In the dashboard, use robot address `127.0.0.1:8395`. The real robot and the small test robot use 8393, so both simulators can run at once.
 
 It simulates whichever branch the robot repo is on.
 

@@ -51,7 +51,7 @@ public final class Main implements DashboardServer.Robot {
     private Set<String> configNames = new HashSet<>();
 
     public static void main(String[] args) throws Exception {
-        int port = Integer.getInteger("sim.port", DashboardServer.PORT);
+        int port = Integer.getInteger("sim.port", 8395);
         new ServerSocket(port).close();
         android.content.res.Resources.setStringResolver(ftcsim.generated.ResourceNames::string);
         new Main(port, Integer.getInteger("sim.drivePort", 8394));
