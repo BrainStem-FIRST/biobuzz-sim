@@ -26,6 +26,7 @@ import java.lang.reflect.Method;
 import java.net.ServerSocket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -211,7 +212,10 @@ public final class Main implements DashboardServer.Robot {
         }
     }
 
+    private volatile OpModeEntry lastEntry;
+
     private void changed(SimOpModeRunner.State state) {
+        if (state == SimOpModeRunner.State.INIT) lastEntry = sim.runner().entry();
         if (state == SimOpModeRunner.State.INIT && sim.runner().entry().flavor == OpModeEntry.Flavor.AUTONOMOUS) game.reset();
         if (state == SimOpModeRunner.State.IDLE) markLogs();
         new Thread(server::sendStatus).start();
@@ -223,9 +227,19 @@ public final class Main implements DashboardServer.Robot {
             String text = Files.readString(log.toPath(), StandardCharsets.UTF_8);
             int at = text.indexOf(" opmode=");
             if (at < 0 || at > 300 || text.startsWith("SIM ", at + 8)) continue;
-            Files.writeString(log.toPath(), text.substring(0, at + 8) + "SIM " + text.substring(at + 8));
+            int end = text.indexOf(" file=", at);
+            String name = lastEntry != null && lastEntry.flavor == OpModeEntry.Flavor.AUTONOMOUS && end > 0 ? lastEntry.name : text.substring(at + 8, Math.max(end, at + 8));
+            Files.writeString(log.toPath(), text.substring(0, at + 8) + "SIM " + name + text.substring(Math.max(end, at + 8)));
+            keep(log);
         } catch (IOException ignored) {
         }
+    }
+
+    private static void keep(File log) throws IOException {
+        if (System.getProperty("sim.data") != null) return;
+        File folder = new File(System.getenv().getOrDefault("LOGS_DIR", System.getProperty("user.home") + "/BioBuzzLogs"));
+        Files.createDirectories(folder.toPath());
+        Files.copy(log.toPath(), new File(folder, log.getName()).toPath(), StandardCopyOption.REPLACE_EXISTING);
     }
 
     private void sendGame() {

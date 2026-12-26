@@ -25,6 +25,8 @@ This is the full one: field, balls and real autos.
 3. Pick an OpMode, then press Init and Start.
 4. To drive, use http://localhost:8394 with a keyboard or gamepad.
 
+Every run is saved to `BioBuzzLogs` in your home folder, so it shows up in the dashboard's Recordings. The Auto tab uses saved sim autos to compare with the real robot.
+
 Start sim in the dashboard app does step 1 for you. To connect the app by hand, use robot address `127.0.0.1:8395`.
 
 ## Run the old sim
