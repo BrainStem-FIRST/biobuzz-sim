@@ -2,25 +2,51 @@
 
 Runs our real robot code on a computer, on a simulated BIOBUZZ field with balls. The dashboard connects to it like a real robot.
 
-## Set up
+## Set up once
 
-Put these three folders next to each other, with these exact names:
+1. Install git, Node, a JDK (17 or newer) and Android Studio.
+2. Make an empty folder, open a terminal in it, and run these. Do not rename the folders.
 
-    git clone https://github.com/BrainStem-FIRST/8393-BIOBUZZ-V1.git 8393-BIOBUZZ-v0
-    git clone https://github.com/scarlettychen/biobuzz-dashboard.git
-    git clone https://github.com/scarlettychen/biobuzz-sim.git
+       git clone -b deck-the-halls https://github.com/BrainStem-FIRST/8393-BIOBUZZ-V1.git 8393-BIOBUZZ-v0
+       git clone https://github.com/scarlettychen/biobuzz-dashboard.git
+       git clone https://github.com/scarlettychen/biobuzz-sim.git
 
-You need git, a JDK (17 or newer) and internet the first time.
+3. Only for the old sim: open `8393-BIOBUZZ-v0` in Android Studio once and let it finish syncing.
 
-## Run
+## Run the new sim
 
-Press Start sim in the dashboard, or in this folder:
+This is the full one: field, balls and real autos.
 
-    ./gradlew run
+1. From your main folder:
 
-The drive page is http://localhost:8394 (keyboard or gamepad). In the dashboard, use robot address `127.0.0.1:8395`. The real robot and the small test robot use 8393, so both simulators can run at once.
+       cd biobuzz-sim && ./gradlew run
 
-It simulates whichever branch the robot repo is on.
+2. Open http://localhost:8395/biobuzz/
+3. Pick an OpMode, then press Init and Start.
+4. To drive, use http://localhost:8394 with a keyboard or gamepad.
+
+Start sim in the dashboard app does step 1 for you. To connect the app by hand, use robot address `127.0.0.1:8395`.
+
+## Run the old sim
+
+This is a simple fake robot for testing the dashboard. It stops by itself after an hour.
+
+1. In a second terminal, from your main folder:
+
+       cd 8393-BIOBUZZ-v0 && ROBOT_SIM_SECONDS=3600 ROBOT_SIM_RUNS=0 ./gradlew :TeamCode:testDebugUnitTest --rerun --tests '*RobotSimTest.serveSimulatedRobot'
+
+2. Open http://localhost:8393/biobuzz/
+
+Both can run at the same time.
+
+## Good to know
+
+- The first run needs internet and can take a few minutes.
+- Press Ctrl+C in a terminal to stop that sim.
+- "Address already in use" means that sim is already running somewhere.
+- On Windows, run these commands in Git Bash.
+- Run `git pull` in all three folders to get updates.
+- Both sims use whichever branch the robot repo is on. It has to have the dashboard link, like `deck-the-halls`.
 
 ## What to trust
 
